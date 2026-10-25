@@ -2,7 +2,7 @@ ARG ARCH=library
 
 FROM ${ARCH}/alpine
 
-ARG VERSION=2.0.45
+ARG VERSION=2.1.20
 RUN apk add --no-cache curl ca-certificates bash && \
     case $(uname -m) in \
         x86_64 ) ARCH=x86_64 ;; \
@@ -12,7 +12,7 @@ RUN apk add --no-cache curl ca-certificates bash && \
     esac && \
     \
     echo " > Downloading dnscrypt-proxy $VERSION" && \
-    curl -sSL https://github.com/jedisct1/dnscrypt-proxy/releases/download/$VERSION/dnscrypt-proxy-linux_$ARCH-${VERSION}.tar.gz | tar -xvz && \
+    curl -sSL https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/$VERSION/dnscrypt-proxy-linux_$ARCH-${VERSION}.tar.gz | tar -xvz && \
     \
     echo " > Copying dnscrypt-proxy executable" && \
     cp linux-$ARCH/dnscrypt-proxy /usr/bin/dnscrypt-proxy && \
